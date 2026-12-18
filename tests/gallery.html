@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../css/app.css">
+<style>body{background:#fff}.g{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:6px;padding:6px}.g div{border:1px solid #ccc;font:11px sans-serif}.g svg{width:100%;display:block}</style></head>
+<body class="still"><div class="g" id="g"></div>
+<script src="../js/scenes.js"></script><script src="../js/brass.js"></script><script src="../js/woodwinds.js"></script><script src="../js/guides.js"></script>
+<script>
+const seen=new Set(),out=[];
+for(const [gid,g] of Object.entries(CARE.guides))for(const r of g.routines)for(const s of r.steps){const k=JSON.stringify(s.anim);if(seen.has(k))continue;seen.add(k);out.push(`<div>${gid}/${r.id}: ${s.title}${Scenes.render(s.anim)}</div>`)}
+document.getElementById('g').innerHTML=out.join('');
+</script></body></html>
