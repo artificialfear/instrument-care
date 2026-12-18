@@ -10,38 +10,34 @@
   const mp = (x, y, s, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})">${K.mouthpieceBrass(0, 0, 1)}</g>`;
 
   /* ---------------- FRENCH HORN (bell left, rotary valves right) ---------------- */
-  // Side view (reference: Yamaha double horn): big round wrap on the right, bell flaring out to the lower LEFT,
-  // rotary valves on the right side of the wrap with levers sticking out, leadpipe up to the top right.
+  // Side view (reference photos): big round wrap, huge bell sweeping out to the LEFT from the bottom of the wrap,
+  // rotary valves on the right with silver slide tubes running left, loops above and below, leadpipe up to the mouthpiece at the top.
   function horn(x, y, s = 1, v = 'double', noMp = false) {
     const dbl = v === 'double';
-    const rotor = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="12" fill="${C.gold}" stroke="${C.goldD}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="8" fill="#F1D27A" stroke="${C.goldD}"/><path d="M${cx - 5},${cy} h10 M${cx},${cy - 5} v10" stroke="${C.goldD}" stroke-width="1.2"/>`;
-    const valves = dbl ? [[244, 72], [256, 98], [262, 124], [264, 150]] : [[256, 98], [262, 124], [264, 150]];
-    let levers = '', rotors = '', loops = '';
-    valves.forEach(([vx, vy], i) => {
-      const thumb = dbl && i === 0;
-      levers += thumb
-        ? `<path d="M${vx + 6},${vy - 9} L${vx + 30},${vy - 30}" stroke="${C.goldD}" stroke-width="3"/><rect x="${vx + 26}" y="${vy - 38}" width="16" height="9" rx="3" fill="${C.gold}" stroke="${C.goldD}"/>`
-        : `<path d="M${vx + 11},${vy + 3} L${vx + 48},${vy + 12}" stroke="${C.goldD}" stroke-width="3"/><rect x="${vx + 44}" y="${vy + 6}" width="20" height="10" rx="4" fill="${C.gold}" stroke="${C.goldD}"/>`;
-      rotors += rotor(vx, vy);
-      if (!thumb) loops += tube(`M${vx - 10},${vy - 6} Q${vx - 48},${vy - 34} ${vx - 72},${vy - 12} Q${vx - 80},${vy + 6} ${vx - 52},${vy + 8} L${vx - 12},${vy + 5}`, 5);
-      if (dbl && !thumb) loops += tube(`M${vx - 9},${vy + 8} Q${vx - 30},${vy + 34} ${vx - 56},${vy + 30} Q${vx - 70},${vy + 22} ${vx - 50},${vy + 14} L${vx - 12},${vy + 9}`, 4);
+    const silverPair = (y1, y2, x1, x2) => `<path d="M${x1},${y1} L${x2},${y1} M${x1},${y2} L${x2},${y2}" stroke="${C.silverD}" stroke-width="7" stroke-linecap="round"/><path d="M${x1},${y1} L${x2},${y1} M${x1},${y2} L${x2},${y2}" stroke="${C.silver}" stroke-width="5" stroke-linecap="round"/>`;
+    const cap = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="10" fill="${C.pearl}" stroke="${C.silverD}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="${C.silverD}"/>`;
+    const vy = dbl ? [102, 124, 146, 168] : [124, 146, 168];
+    let slides = '', caps = '', levers = '';
+    vy.forEach((yy, i) => {
+      slides += silverPair(yy - 5, yy + 5, 168, 244);
+      caps += cap(248, yy);
+      levers += `<path d="M256,${yy} L282,${yy + 6}" stroke="${C.silverD}" stroke-width="3"/><path d="M280,${yy + 2} Q296,${yy + 4} 304,${yy + 12}" fill="none" stroke="${C.silver}" stroke-width="6" stroke-linecap="round"/>`;
     });
     return `<g transform="translate(${x},${y}) scale(${s})">
-${tube('M222,26 A92,92 0 1 1 221.9,26', 10)}
-${tube('M222,44 A78,78 0 1 1 221.9,44', 8)}
-${tube('M160,170 A62,62 0 0 1 200,62', 6)}
-${hi('M150,48 A88,88 0 0 1 300,76', 2.2)}
-${tube('M196,44 Q150,44 146,82 Q144,108 176,108 L214,108', 6)}
-${dbl ? tube('M232,56 Q264,40 290,64 Q300,84 280,96', 5) : ''}
-${loops}
-<path d="M210,204 Q150,200 108,172 Q76,148 48,60 L16,200 Q92,236 214,218 Z" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.8"/>
-<path d="M200,212 Q120,212 70,180 Q46,160 34,128" fill="none" stroke="${C.goldL}" stroke-width="3.5" opacity=".85"/>
-<ellipse cx="32" cy="130" rx="13" ry="72" transform="rotate(-11,32,130)" fill="#B98A22" stroke="${C.goldD}" stroke-width="2"/>
-<ellipse cx="34" cy="130" rx="7" ry="58" transform="rotate(-11,34,130)" fill="#8E6A17"/>
-${tube('M252,86 Q282,52 316,18', 5)}
-<rect x="310" y="10" width="14" height="10" rx="2" fill="${C.gold}" stroke="${C.goldD}" transform="rotate(-50,317,15)"/>
-${rotors}${levers}
-${noMp ? '' : mp(350, -22, .34, 130)}
+${tube('M225,68 A100,100 0 1 1 224.9,68', 10)}
+${tube('M215,96 A78,78 0 1 1 214.9,96', 7)}
+${hi('M140,110 A96,96 0 0 1 300,120', 2.4)}
+${tube('M168,112 Q118,104 104,80 Q92,52 116,48 Q140,46 140,74 Q140,98 168,124', 7)}
+${tube('M168,170 Q120,182 118,214 Q120,244 152,244 Q186,240 180,210 Q174,186 210,176', 7)}
+${dbl ? tube('M200,88 Q222,70 252,82', 5) : ''}
+${slides}${caps}${levers}
+<path d="M232,262 Q150,260 104,232 Q68,206 50,158 L36,330 Q96,290 160,282 Q240,276 318,252 Z" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.8"/>
+<path d="M226,270 Q140,272 96,250 Q66,232 52,206" fill="none" stroke="${C.goldL}" stroke-width="4" opacity=".85"/>
+<ellipse cx="44" cy="244" rx="11" ry="87" transform="rotate(4,44,244)" fill="#C99A2E" stroke="${C.goldD}" stroke-width="2"/>
+<ellipse cx="46" cy="244" rx="6" ry="72" transform="rotate(4,46,244)" fill="#9C741C"/>
+${tube('M256,82 Q236,58 214,30', 5)}
+<rect x="207" y="22" width="13" height="12" rx="2" fill="${C.gold}" stroke="${C.goldD}" transform="rotate(50,213,28)"/>
+${noMp ? '' : mp(188, -2, .3, 52)}
 </g>`;
   }
 
@@ -108,13 +104,13 @@ ${o.noMp ? '' : mp(tb ? 220 : 210, 84, tb ? .5 : .42, 180)}`;
 
   /* full views + "where is it" spots (400x240 frame) */
   Object.assign(K.FULL, {
-    horn: (v) => horn(46, 30, .8, v || 'double'),
+    horn: (v) => horn(84, 6, .6, v || 'double'),
     trombone: (v) => trombone(8, 50, 1.0, v || 'straight'),
     euphonium: (v) => euphonium(110, 8, .8, v || 'noncomp'),
     tuba: (v) => tuba(105, 8, .8, v)
   });
   Object.assign(K.SPOTS, {
-    horn: { rotors: [252, 118, 34], levers: [292, 124, 24], mainSlide: [182, 88, 26], leadpipe: [288, 58, 22], mouthpiece: [320, 18, 18], slides: [214, 116, 38] },
+    horn: { rotors: [233, 90, 28], levers: [258, 96, 20], mainSlide: [156, 52, 22], leadpipe: [226, 40, 16], mouthpiece: [204, 13, 14], slides: [207, 90, 30] },
     trombone: { slide: [260, 165, 40], stockings: [180, 165, 36], lock: [140, 154, 16], waterKey: [380, 180, 16], tuningSlide: [26, 112, 26], bellLock: [128, 136, 18], mouthpiece: [82, 154, 22], rotor: [104, 134, 20] },
     euphonium: { valves: [198, 88, 34], mainSlide: [182, 24, 26], waterKey: [147, 43, 14], mouthpiece: [290, 75, 20], valveSlides: [186, 136, 30], comp: [150, 88, 28] },
     tuba: { valves: [201, 88, 40], mainSlide: [177, 24, 26], waterKey: [142, 43, 14], mouthpiece: [293, 75, 20], valveSlides: [193, 140, 34] }
@@ -122,7 +118,7 @@ ${o.noMp ? '' : mp(tb ? 220 : 210, 84, tb ? .5 : .42, 180)}`;
 
   /* ---------------- generic: wipe + case for these instruments ---------------- */
   const BIG = {
-    horn: { full: K.FULL.horn, draw: (x, y, s, v) => horn(x, y, s, v, true), box: [330, 210], mpHome: [346, -14, .34, 125] },
+    horn: { full: K.FULL.horn, draw: (x, y, s, v) => horn(x, y, s, v, true), box: [330, 340], mpHome: [188, -2, .3, 52] },
     euphonium: { full: K.FULL.euphonium, draw: (x, y, s, v) => euphonium(x, y, s, v, true), box: [250, 236], mpHome: [210, 84, .42, 180] },
     tuba: { full: K.FULL.tuba, draw: (x, y, s, v) => tuba(x, y, s, v, true), box: [260, 236], mpHome: [220, 84, .5, 180] }
   };
@@ -198,7 +194,7 @@ ${lbl(200, 232, 'Work the lever, then wipe off the extra', { s: 1 })}`, 'One dro
     let drops = '';
     for (let i = 0; i < 3; i++) drops += `<path ${an('drop', { y: '22px', d: '5s', dl: (i * .3) + 's' })} d="M284,186 q-5,9 0,12 q5,-3 0,-12" fill="${C.waterD}"/>`;
     return svg(`
-<g ${an('rot', { r: '75deg', d: '5s', o: '50% 50%' })}>${horn(90, 30, .62, 'double', true)}</g>
+<g ${an('rot', { r: '75deg', d: '5s', o: '50% 50%' })}>${horn(110, 18, .55, 'double', true)}</g>
 ${drops}
 ${lbl(330, 40, 'Mouthpiece', { b: 1 })}${lbl(330, 58, 'out first', { b: 1 })}
 ${lbl(200, 214, 'Slowly turn the horn like a steering wheel', { b: 1 })}

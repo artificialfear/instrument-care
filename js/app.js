@@ -5,7 +5,7 @@
      r=<routine>   open a routine (daily | weekly | deep | mouthpiece | uhoh)
 */
 (function () {
-  const VERSION = '0.3.1';
+  const VERSION = '0.3.2';
   const DATA = window.CARE;
   const qs = new URLSearchParams(location.search);
   const EMBED = qs.get('embed') === '1';

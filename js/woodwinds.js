@@ -84,24 +84,33 @@ ${reed ? `<g transform="translate(102,18) rotate(225) scale(.55)">${bsnReed(0, 0
   }
 
   function bassoonParts() {
-    const ring = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="1" fill="#D9DDE2" stroke="${SILD}"/>`;
+    const ring = (x, y, w, h = 7) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#E3E7EB" stroke="${SILD}"/><rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="2" fill="#fff" opacity=".8"/>`;
+    const grain = (x, h) => `<rect x="${x}" y="2" width="4" height="${h - 4}" fill="${WOODL}" opacity=".55"/>`;
+    const tkey = (x, y) => `<path d="M${x},${y - 14} L${x},${y + 14} M${x - 6},${y} L${x + 6},${y}" stroke="${SIL}" stroke-width="2.4"/><circle cx="${x}" cy="${y + 14}" r="3" fill="${SIL}" stroke="${SILD}"/>`;
     return {
-      boot: `<path d="M0,0 L44,0 L44,74 Q44,82 36,82 L8,82 Q0,82 0,74 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/>${ring(-1, -2, 46)}<rect x="2" y="72" width="40" height="10" rx="3" fill="#C9CED4" stroke="${SILD}"/>
-${cup(14, 22, 4.5, true)}${cup(14, 40, 4.5, true)}${cup(30, 30, 4.5)}${rod(8, 56, 40)}<rect x="22" y="50" width="12" height="16" rx="3" fill="${SIL}" stroke="${SILD}"/>`,
-      wing: `<path d="M0,0 L16,0 L18,96 L0,96 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/><rect x="2" y="2" width="4" height="92" fill="${WOODL}" opacity=".6"/>${cup(9, 40, 4, true)}${cup(9, 56, 4, true)}${cup(9, 72, 4, true)}${ring(-1, -3, 18)}`,
-      long: `<path d="M0,0 L20,0 L20,124 L0,124 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/><rect x="13" y="2" width="4" height="120" fill="${WOODL}" opacity=".6"/><path d="M16,20 L16,110" stroke="${SILD}" stroke-width="1.6"/>${cup(16, 60, 3.6)}${cup(16, 84, 3.6)}${ring(-1, -3, 22)}`,
-      bell: `<path d="M0,0 L24,0 L24,54 Q24,60 18,60 L6,60 Q0,60 0,54 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/><rect x="-1" y="-4" width="26" height="6" rx="2" fill="#E8EBEE" stroke="${SILD}"/>${ring(-1, 54, 26)}`,
+      bell: `<path d="M0,0 L22,0 L22,90 L0,90 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/>${grain(3, 90)}
+<path d="M1,0 Q11,-12 21,0 Z" fill="#4A1A15" stroke="${WOODD}"/>${ring(0, -3, 22, 5)}${ring(-1, 84, 24)}${tkey(14, 40)}`,
+      long: `<path d="M0,0 L24,0 L24,210 L0,210 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/>${grain(3, 210)}
+<path d="M18,30 L18,196" stroke="${SIL}" stroke-width="1.8"/>${cup(18, 120, 4)}${cup(18, 150, 4)}${tkey(10, 176)}${ring(-1, 204, 26)}`,
+      wing: `<path d="M0,0 L16,0 L17,180 L0,180 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/>${grain(2, 180)}
+<path d="M14,20 L14,170" stroke="${SIL}" stroke-width="1.6"/>${cup(8, 78, 3.6, true)}${cup(8, 100, 3.6, true)}${cup(8, 122, 3.6, true)}
+<ellipse cx="12" cy="56" rx="4" ry="7" fill="${SIL}" stroke="${SILD}"/><ellipse cx="13" cy="142" rx="4" ry="6" fill="${SIL}" stroke="${SILD}"/>${ring(-1, -4, 18, 6)}`,
+      boot: `<path d="M0,0 L40,0 L40,146 L0,146 Z" fill="${WOOD}" stroke="${WOODD}" stroke-width="1.5"/>${grain(4, 146)}
+${ring(-1, -2, 42, 9)}<rect x="-1" y="140" width="42" height="14" rx="3" fill="#DDE2E7" stroke="${SILD}"/><rect x="1" y="142" width="38" height="3" fill="#fff" opacity=".8"/>
+${cup(16, 30, 4.4, true)}${cup(16, 52, 4.4, true)}${cup(26, 74, 4.4)}<path d="M30,16 L30,128" stroke="${SIL}" stroke-width="1.8"/>
+${tkey(20, 104)}<ellipse cx="32" cy="40" rx="4" ry="8" fill="${SIL}" stroke="${SILD}"/>`,
       bocal: bocalShape()
     };
   }
+  // Assembled: boot at the bottom, long joint + bell behind, wing joint in front with the bocal on top. Slanted like the photo.
   function bassoon(x, y, s = 1, noBocal = false) {
     const P = bassoonParts();
-    return `<g transform="translate(${x},${y}) scale(${s})">
-<g transform="translate(0,146)">${P.boot}</g>
-<g transform="translate(4,50)">${P.wing}</g>
-<g transform="translate(22,22)">${P.long}</g>
-<g transform="translate(20,-38)">${P.bell}</g>
-${noBocal ? '' : `<g transform="translate(13,50) scale(-1,1)">${bocalShape(true)}</g>`}
+    return `<g transform="translate(${x},${y}) scale(${s}) rotate(18,20,225)">
+<g transform="translate(0,90)">${P.long}</g>
+<g transform="translate(1,0)">${P.bell}</g>
+<g transform="translate(0,300)">${P.boot}</g>
+<g transform="translate(24,120)">${P.wing}</g>
+${noBocal ? '' : `<g transform="translate(32,120)">${bocalShape(true)}</g>`}
 </g>`;
   }
 
@@ -123,33 +132,35 @@ ${noNeck ? '' : `<path d="M12,16 L12,-4 Q12,-26 -10,-26 Q-30,-26 -32,-6" fill="n
 
   /* ---------------- ALTO SAX (upright) ---------------- */
   // Sax neck alone (local coords match sax()): body socket at (61,30), octave key along the top, mouthpiece end at the left.
+  // Neck alone, in sax() coordinates: body socket at (77,52), mouthpiece cork at the upper left.
   function saxNeck(withMp = true) {
-    return `<path d="M61,34 L61,22 Q60,-2 34,-8 L4,-12" fill="none" stroke="${C.goldD}" stroke-width="12" stroke-linecap="round"/>
-<path d="M61,34 L61,22 Q60,-2 34,-8 L4,-12" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round"/>
-<path d="M58,26 Q57,2 34,-4" fill="none" stroke="${C.goldL}" stroke-width="2" opacity=".8"/>
-<path d="M66,20 Q64,-8 36,-16 L22,-18" fill="none" stroke="${C.goldD}" stroke-width="2.5"/><ellipse cx="22" cy="-17" rx="5" ry="3" fill="${C.gold}" stroke="${C.goldD}"/>
-<rect x="0" y="-16.5" width="14" height="9" rx="2" fill="${C.cork}" stroke="${C.corkD}"/>
-${withMp ? saxMp(-50, -12) : ''}`;
+    return `<path d="M78,58 L78,44 Q78,22 58,16 L30,12" fill="none" stroke="${C.goldD}" stroke-width="10" stroke-linecap="round"/>
+<path d="M78,58 L78,44 Q78,22 58,16 L30,12" fill="none" stroke="${C.gold}" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M75,46 Q74,26 56,20" fill="none" stroke="${C.goldL}" stroke-width="1.8" opacity=".85"/>
+<path d="M84,42 Q82,14 58,8 L44,6" fill="none" stroke="${C.goldD}" stroke-width="2.2"/><ellipse cx="44" cy="7" rx="5" ry="3" fill="${C.gold}" stroke="${C.goldD}"/>
+<rect x="18" y="7.5" width="14" height="9" rx="2" fill="${C.cork}" stroke="${C.corkD}" transform="rotate(4,25,12)"/>
+${withMp ? `<g transform="rotate(6,30,12)">${saxMp(-24, 12, .86)}</g>` : ''}`;
   }
-  // Sax mouthpiece, tip LEFT, ligature on.
   function saxMp(x, y, s = 1, lig = true) {
     return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-3 Q2,-9 10,-10 L52,-12 L56,-12 L56,12 L10,10 Q2,9 0,4 Z" fill="${C.black}"/>
 <path d="M2,7 L44,9.5" stroke="#EBD49A" stroke-width="3.5"/>${lig ? `<rect x="22" y="-14" width="14" height="28" rx="3" fill="${SIL}" stroke="${SILD}"/><rect x="26" y="13" width="3" height="5" fill="${SILD}"/><rect x="31" y="13" width="3" height="5" fill="${SILD}"/>` : ''}</g>`;
   }
   function sax(x, y, s = 1, noNeck = false) {
+    let keys = '';
+    [[84, 92], [86, 110], [88, 128], [92, 160], [95, 180], [98, 200]].forEach(([kx, ky], i) => keys += `<circle cx="${kx}" cy="${ky}" r="7.5" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.1"/><circle cx="${kx}" cy="${ky}" r="4" fill="${C.pearl}" stroke="${C.goldD}" stroke-width=".7"/>`);
     let cups = '';
-    [56, 76, 96, 122, 142, 162].forEach((yy, i) => { const cx = 66 + (yy - 30) * .07; cups += `<circle cx="${cx}" cy="${yy}" r="8" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.2"/><circle cx="${cx}" cy="${yy}" r="4.4" fill="${C.pearl}" stroke="${C.goldD}" stroke-width=".8"/>`; });
+    [[104, 100], [106, 140], [110, 214], [112, 236]].forEach(([kx, ky]) => cups += `<ellipse cx="${kx}" cy="${ky}" rx="7" ry="9" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.1"/>`);
     return `<g transform="translate(${x},${y}) scale(${s})">
-<path d="M54,30 L50,190 Q50,252 100,252 Q150,252 152,200 L160,122 Q164,100 194,78 L128,64 Q140,92 134,118 L126,196 Q124,218 102,218 Q80,218 78,196 L68,30 Z" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.8"/>
-<path d="M57,36 L54,188 Q55,236 92,244" fill="none" stroke="${C.goldL}" stroke-width="3.5" opacity=".85"/>
-<path d="M146,196 L154,122 Q158,102 178,84" fill="none" stroke="${C.goldL}" stroke-width="2.5" opacity=".7"/>
-<ellipse cx="161" cy="71" rx="34" ry="8" transform="rotate(12,161,71)" fill="#B98A22" stroke="${C.goldD}" stroke-width="2"/>
-<ellipse cx="161" cy="72" rx="26" ry="5" transform="rotate(12,161,72)" fill="#8E6A17"/>
-<path d="M76,40 L84,186" stroke="${C.goldD}" stroke-width="1.6"/>
-${cups}
-<circle cx="102" cy="226" r="10" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.2"/><circle cx="124" cy="214" r="9" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.2"/><circle cx="142" cy="150" r="8" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.2"/>
-<rect x="52" y="26" width="18" height="8" rx="2" fill="${C.gold}" stroke="${C.goldD}"/><circle cx="72" cy="38" r="3.5" fill="${C.goldL}" stroke="${C.goldD}"/>
-<circle cx="50" cy="104" r="3.5" fill="none" stroke="${C.goldD}" stroke-width="2"/>
+<path d="M70,54 L74,250 Q76,292 102,292 Q128,292 130,262 L138,198 Q142,178 162,164 L108,144 Q118,164 118,196 L114,250 Q112,258 108,258 Q104,258 104,248 L86,54 Z" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.8"/>
+<path d="M74,60 L78,246 Q80,282 100,286" fill="none" stroke="${C.goldL}" stroke-width="3" opacity=".85"/>
+<path d="M126,256 L133,198 Q137,182 152,170" fill="none" stroke="${C.goldL}" stroke-width="2.4" opacity=".7"/>
+<ellipse cx="135" cy="154" rx="30" ry="8" transform="rotate(21,135,154)" fill="#B98A22" stroke="${C.goldD}" stroke-width="2"/>
+<ellipse cx="135" cy="155" rx="22" ry="5" transform="rotate(21,135,155)" fill="#8E6A17"/>
+<path d="M67,70 L71,236" stroke="${C.goldD}" stroke-width="1.6"/><path d="M91,64 L98,232" stroke="${C.goldD}" stroke-width="1.4"/>
+${cups}${keys}
+<circle cx="96" cy="276" r="8" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.1"/><circle cx="114" cy="270" r="7" fill="${C.gold}" stroke="${C.goldD}" stroke-width="1.1"/>
+<rect x="68" y="50" width="20" height="8" rx="2" fill="${C.gold}" stroke="${C.goldD}"/><circle cx="90" cy="60" r="3.5" fill="${C.goldL}" stroke="${C.goldD}"/>
+<circle cx="68" cy="120" r="3.2" fill="none" stroke="${C.goldD}" stroke-width="2"/>
 ${noNeck ? '' : saxNeck()}
 </g>`;
   }
@@ -158,16 +169,16 @@ ${noNeck ? '' : saxNeck()}
   Object.assign(K.FULL, {
     flute: () => flute(40, 120, 1.0),
     oboe: () => oboe(70, 120, 1.0),
-    bassoon: () => bassoon(185, 50, .62),
+    bassoon: () => bassoon(180, 8, .44),
     'bass-clarinet': () => bassClarinet(185, 36, .62),
-    'alto-sax': () => sax(150, 40, .74)
+    'alto-sax': () => sax(150, 6, .78)
   });
   Object.assign(K.SPOTS, {
     flute: { headjoint: [80, 114, 34], lipPlate: [74, 113, 18], crown: [36, 120, 14], body: [220, 118, 60], keys: [220, 116, 50], joints: [136, 120, 18] },
     oboe: { reed: [30, 120, 24], keys: [150, 118, 50], joints: [186, 120, 18], body: [200, 120, 70] },
-    bassoon: { bocal: [190, 50, 26], reed: [128, 72, 14], boot: [199, 166, 28], wing: [192, 110, 20], joints: [199, 138, 20], body: [199, 120, 56], keys: [199, 150, 34] },
+    bassoon: { bocal: [228, 58, 18], reed: [247, 86, 12], boot: [168, 172, 22], wing: [196, 102, 16], joints: [179, 138, 16], body: [188, 109, 46], keys: [175, 165, 24] },
     'bass-clarinet': { neck: [180, 36, 24], mouthpiece: [165, 40, 18], peg: [193, 214, 18], keys: [194, 110, 34], body: [193, 120, 50], joints: [193, 108, 18] },
-    'alto-sax': { neck: [182, 38, 22], mouthpiece: [128, 32, 20], neckScrew: [204, 68, 12], body: [200, 150, 56], keys: [202, 120, 36], bell: [270, 94, 28], octave: [195, 56, 14] }
+    'alto-sax': { neck: [201, 26, 20], mouthpiece: [158, 17, 16], neckScrew: [220, 53, 12], body: [222, 139, 50], keys: [220, 115, 30], bell: [255, 131, 26], octave: [200, 17, 12] }
   });
 
   /* ---------------- generic overrides: noSoak / inspect / inCase for these ---------------- */
@@ -216,11 +227,11 @@ ${lbl(200, 214, p.label || 'Look closely', { b: 1 })}${lbl(200, 232, p.sub || 'B
     if (p.t === 'bassoon') {
       const P = bassoonParts();
       return piecesCase([
-        { d: P.boot, k: .9, r: -90, sx: 60, sy: 176, ax: 160, ay: 160 },
-        { d: P.wing, k: .9, r: -90, sx: 160, sy: 120, ax: 180, ay: 30 },
-        { d: P.long, k: .9, r: -90, sx: 160, sy: 160, ax: 200, ay: 10 },
-        { d: P.bell, k: .9, r: -90, sx: 280, sy: 210, ax: 200, ay: -20 },
-        { d: P.bocal, k: .9, sx: 320, sy: 120, ax: 190, ay: 40 }
+        { d: P.boot, k: .75, r: -90, sx: 60, sy: 214, ax: 170, ay: 170 },
+        { d: P.long, k: .75, r: -90, sx: 60, sy: 140, ax: 180, ay: 60 },
+        { d: P.wing, k: .75, r: -90, sx: 60, sy: 168, ax: 200, ay: 80 },
+        { d: P.bell, k: .75, r: -90, sx: 250, sy: 140, ax: 180, ay: -10 },
+        { d: P.bocal, k: .8, sx: 270, sy: 196, ax: 200, ay: 60 }
       ], 'Taking the bassoon apart and placing each piece in its slot');
     }
     if (p.t === 'bass-clarinet') {
@@ -231,7 +242,7 @@ ${lbl(200, 214, p.label || 'Look closely', { b: 1 })}${lbl(200, 232, p.sub || 'B
     }
     if (p.t === 'alto-sax') {
       return piecesCase([
-        { d: sax(0, 0, 1, true), k: .5, r: -90, sx: 60, sy: 210, ax: 130, ay: 40 },
+        { d: sax(0, 0, 1, true), k: .55, r: -90, sx: 50, sy: 196, ax: 150, ay: 20 },
         { d: saxNeck(false), k: .9, sx: 270, sy: 130, ax: 150, ay: 30 },
         { d: saxMp(0, 0), k: .8, sx: 290, sy: 190, ax: 120, ay: 20 }
       ], 'Taking the neck and mouthpiece off and placing each piece in its slot');
@@ -352,31 +363,31 @@ ${lbl(310, 150, 'Turn it over,', { s: 1, a: 'start' })}${lbl(310, 168, 'pull out
 ${lbl(200, 234, 'Boot joint', { s: 1 })}`, 'Swabbing the bassoon boot joint: weight down the small bore, pull out the large bore');
 
   /* ---------------- sax + bass clarinet scenes ---------------- */
-  S.saxNeck = () => svg(`<g transform="translate(70,58) scale(.68)">
+  S.saxNeck = () => svg(`<g transform="translate(60,40) scale(.62)">
 ${sax(0, 0, 1, true)}
-<g ${an('move', { x: '-18px', y: '-30px', d: '5s', dl: '.5s' })}>${saxNeck(false)}${K.noBox(10, -26, 60, 18)}${K.okBox(30, -18, 26, 22)}</g>
-<g ${an('rot', { r: '-180deg', d: '5s' })}><circle cx="72" cy="38" r="7" fill="${C.goldL}" stroke="${C.goldD}" stroke-width="2"/><rect x="70" y="32" width="4" height="12" fill="${C.goldD}"/></g>
+<g ${an('move', { x: '-18px', y: '-34px', d: '5s', dl: '.5s' })}>${saxNeck(false)}${K.noBox(40, 0, 50, 18)}${K.okBox(58, 14, 26, 24)}</g>
+<g ${an('rot', { r: '-180deg', d: '5s' })}><circle cx="90" cy="60" r="7" fill="${C.goldL}" stroke="${C.goldD}" stroke-width="2"/><rect x="88" y="54" width="4" height="12" fill="${C.goldD}"/></g>
 </g>
 ${lbl(300, 40, '1. Loosen the neck screw', { s: 1 })}
 ${lbl(300, 60, '2. Hold the neck by the tube', { s: 1 })}
 ${lbl(300, 80, '3. Gentle twist up and off', { s: 1 })}
 <rect x="20" y="212" width="360" height="24" rx="6" fill="#fff" opacity=".92"/>${lbl(200, 228, 'Never grab the octave key — it bends easily', { b: 1, fill: C.red })}`, 'Loosening the neck screw and twisting the sax neck off, holding the tube and not the octave key');
 
-  S.saxSwab = () => svg(`<g transform="translate(40,16) scale(.82)">
+  S.saxSwab = () => svg(`<g transform="translate(70,8) scale(.72)">
 ${sax(0, 0, 1, true)}
-<g ${an('in', { y: '-70px', d: '6s' })}><circle cx="158" cy="80" r="7" fill="${SILD}"/><line x1="158" y1="10" x2="158" y2="80" stroke="${C.ink}" stroke-width="2"/></g>
-<path d="M150,96 L138,196 Q134,234 100,236 Q66,234 64,196 L60,24" fill="none" stroke="${C.blue}" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>
-<g ${an('show-late', { d: '6s' })}><rect x="52" y="-14" width="18" height="38" rx="5" fill="${C.cloth}" stroke="${C.clothD}"/></g>
+<g ${an('in', { y: '-70px', d: '6s' })}><circle cx="135" cy="156" r="7" fill="${SILD}"/><line x1="135" y1="86" x2="135" y2="156" stroke="${C.ink}" stroke-width="2"/></g>
+<path d="M126,176 L122,248 Q120,284 102,284 Q82,284 80,250 L77,62" fill="none" stroke="${C.blue}" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<g ${an('show-late', { d: '6s' })}><rect x="68" y="12" width="18" height="40" rx="5" fill="${C.cloth}" stroke="${C.clothD}"/></g>
 </g>
-${lbl(320, 70, '1. Drop the weight', { s: 1 })}${lbl(320, 88, 'into the bell', { s: 1 })}
-${lbl(320, 120, '2. Turn the sax over', { s: 1 })}
-${lbl(320, 152, '3. Pull the swab', { s: 1 })}${lbl(320, 170, 'out the top', { s: 1 })}
+${lbl(310, 70, '1. Drop the weight', { s: 1 })}${lbl(310, 88, 'into the bell', { s: 1 })}
+${lbl(310, 120, '2. Turn the sax over', { s: 1 })}
+${lbl(310, 152, '3. Pull the swab', { s: 1 })}${lbl(310, 170, 'out the top', { s: 1 })}
 <rect x="20" y="212" width="360" height="24" rx="6" fill="#fff" opacity=".92"/>${lbl(200, 228, 'Then the neck swab: big end in, small end out', { s: 1 })}`, 'Swabbing the sax: weight into the bell, pull the swab out the top');
 
-  S.endPlug = () => svg(`<g transform="translate(70,40) scale(.72)">
+  S.endPlug = () => svg(`<g transform="translate(70,20) scale(.68)">
 ${sax(0, 0, 1, true)}
-<g ${an('in', { x: '-80px', y: '-60px', d: '4s' })}><rect x="50" y="10" width="22" height="16" rx="4" fill="#2E2E33"/><rect x="54" y="24" width="14" height="10" rx="2" fill="#2E2E33"/></g>
-${K.okBox(42, 2, 38, 40)}
+<g ${an('in', { x: '-80px', y: '-60px', d: '4s' })}><rect x="67" y="30" width="22" height="16" rx="4" fill="#2E2E33"/><rect x="71" y="44" width="14" height="10" rx="2" fill="#2E2E33"/></g>
+${K.okBox(58, 22, 40, 40)}
 </g>
 ${lbl(280, 70, 'End plug in the top', { b: 1 })}
 ${lbl(280, 92, 'of the body', { b: 1 })}

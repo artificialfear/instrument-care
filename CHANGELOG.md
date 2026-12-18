@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.2 — 2026-12-17
+- Horn, bassoon and alto sax redrawn again from Mat's reference photos (horn: silver slide tubes and valve caps on the right, loops above and below, big bell sweeping left; bassoon: one tall slanted column with bell knob, wing joint and bocal on the right, boot with metal cap; sax: slender body, deep bow, bell flaring up-right).
+
 ## 0.3.1 — 2026-12-17
 - Redrawn from reference photos: French horn (full round wrap, bell flaring to the lower left), alto sax (conical body, U bow, bell up and out, sax neck and mouthpiece), bassoon bocal (hook + long taper), double reeds (bassoon reed with wires and thread ball).
 - New clarinet/sax/bass clarinet step: ligature off, reed off, then twist and pull the mouthpiece off.
