@@ -40,7 +40,11 @@ Will be embedded as a tab in the Band Ninja Dojo (Apps Script web app, MyProgres
 ## Status / open items
 - v0.3.0: all 12 guides built (Mat asked to build them all). Drawings made from Wikimedia reference photos (not copied into the repo).
 - Needs Mat's review: new instrument drawings + all woodwind/brass content (swab directions, double-reed soak times, trombone cream vs oil, horn water dump).
-- Dojo integration: need MyProgress.gs to add the tab + iframe.
+- Dojo integration (Dec 17): added in the Band Ninja Dojo Apps Script project (bound to the Band Ninja Tracker sheet, project 1o5SUv7QKTAqVlGt0HmWI20IyYpfCwWoPTu0qaTboi7rgrXZZJWpJZnIK, single file MyProgress.gs, ~4,240 lines) as Dojo v87:
+  - `tabs` array: ["care", "🧰", "Care"] before Arcade; `pane("care", careHtml)` before the arcade pane.
+  - `careUrl`/`careHtml` defined right after the `pane()` helper: iframe #careFrame inside #careWrap (data-src = guide URL with ?embed=1&inst=record.instrument) + "Open it in a new tab" fallback link.
+  - Client: `dojoTab()` calls `careLoad()` for "care" (sets the iframe src once); a `message` listener (origin https://artificialfear.github.io, type instrument-care:height) sizes the iframe.
+  - Saved in the editor; deploy = Manage deployments → edit → New version (keep the same /exec URL).
 - Timpani: pedals all the way down (heel down) to release tension when done (Mat, Dec 2026).
 - Reed strengths: 6th grade 2–2.5; 7th/8th 2.5–3 (applies to all reed guides).
 - Content review flag: whether students may tune drums (written as "report, don't tune").
