@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.3 — 2026-12-17
+- Dojo mode posts its height to the parent page (message type `instrument-care:height`) so the Dojo tab can size the iframe to fit.
+
 ## 0.3.2 — 2026-12-17
 - Horn, bassoon and alto sax redrawn again from Mat's reference photos (horn: silver slide tubes and valve caps on the right, loops above and below, big bell sweeping left; bassoon: one tall slanted column with bell knob, wing joint and bocal on the right, boot with metal cap; sax: slender body, deep bow, bell flaring up-right).
 

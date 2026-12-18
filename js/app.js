@@ -5,7 +5,7 @@
      r=<routine>   open a routine (daily | weekly | deep | mouthpiece | uhoh)
 */
 (function () {
-  const VERSION = '0.3.2';
+  const VERSION = '0.3.3';
   const DATA = window.CARE;
   const qs = new URLSearchParams(location.search);
   const EMBED = qs.get('embed') === '1';
@@ -186,6 +186,17 @@
     if (e.key === 'ArrowRight' && n && !n.disabled) n.click();
     if (e.key === 'ArrowLeft' && p && !p.disabled) p.click();
   });
+
+  // Dojo mode: tell the parent page how tall the guide is so its iframe can grow to fit (no inner scrollbar).
+  if (EMBED && window.parent !== window) {
+    let last = 0;
+    const post = () => {
+      const h = Math.ceil(document.documentElement.scrollHeight);
+      if (Math.abs(h - last) > 4) { last = h; try { window.parent.postMessage({ type: 'instrument-care:height', height: h }, '*'); } catch (e) { } }
+    };
+    try { new ResizeObserver(post).observe(document.body); } catch (e) { setInterval(post, 1000); }
+    window.addEventListener('load', post);
+  }
 
   window.InstrumentCare = { matchInstrument, version: VERSION };
   render();
